@@ -505,7 +505,7 @@ The fitness function is controlled by a single parameter:
   * `<shape>`
 : a positive number indicating how severe more frequent alleles are punished: e.g. 0.5 for square root function, 1 for linear, 2 for quadratic, ...
 
-![https://santa-sim.googlecode.com/svn/wiki/frequency%20dependent%20fitness.png](https://santa-sim.googlecode.com/svn/wiki/frequency%20dependent%20fitness.png)
+![frequency%20dependent%20fitness.png](frequency%20dependent%20fitness.png)
 
 ### Age dependent fitness function: `<ageDependentFitness>` ###
 
