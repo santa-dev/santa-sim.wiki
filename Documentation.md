@@ -217,21 +217,13 @@ Defines how the feature is created from nucleotides in the genome. The format is
 By default, a nucleotide feature _genome_ is created, which represents
 the entire genome.
 
-### Sequence or sequence alignment: 
-
-`<sequences>`
-
- ###
+### Sequence or sequence alignment: `<sequences>` ###
 
 One or multiple full-genome sequences may be given, either in FASTA or
 _plain_ format. In the plain format, sequences are separated by a
 new-line.
 
-## Initial population: 
-
-`<population>`
-
- ##
+## Initial population: `<population>` ##
 
 The initial population is described by a population size and a way to
 create its genomes. Note that currently, the population size is kept
@@ -245,20 +237,12 @@ An example of a population definition:
 </population>
 ```
 
-### Population size: 
-
-`<populationSize>`
-
- ###
+### Population size: `<populationSize>` ###
 
 The number of individuals in the population. Simulation speed is
 roughly _N_ log _N_ to the population size _N_. **TODO: check this!**
 
-### Inoculum: 
-
-`<inoculum>`
-
- ###
+### Inoculum: `<inoculum>` ###
 
 Defines how the genomes for all individuals in the initial population
 are initialized. The 
@@ -278,11 +262,7 @@ Possible values are:
 
   * **random**: initialize the genome of all individuals to the same sequence, randomly chosen from the sequences provided in the `<sequences>` within the `<genome>` description.
 
-## Fitness function: 
-
-`<fitnessFunction>`
-
- ##
+## Fitness function: `<fitnessFunction>` ##
 
 This defines a fitness function. The fitness function is provided as
 one or more factors, each acting on certain genomic nucleotide or
@@ -537,7 +517,7 @@ The fitness function is controlled by a single parameter:
   * `<declineRate>`
 : a positive number indicating how severe older alleles are punished in terms of fitness.
 
-![https://santa-sim.googlecode.com/svn/wiki/age%20dependent%20fitness%202.png](https://santa-sim.googlecode.com/svn/wiki/age%20dependent%20fitness%202.png)
+![age%20dependent%20fitness%202.png](age%20dependent%20fitness%202.png)
 
 ### Exposure dependent fitness function: `<exposureDependentFitness>` ###
 
