@@ -556,6 +556,35 @@ The fitness function is controlled by a single parameter:
 
 **TODO: show figure relating exposure to fitness for different values of the penalty parameter.**
 
+### Population size dependent fitness function: `<populationSizeDependentFitness>` ###
+
+Fitness of a region is dependent on population
+size as a function of a [generalized logistic
+function](http://en.wikipedia.org/wiki/Generalised_logistic_function)
+parameterized by the average fitness in the previous generation, the
+decline rate, and the maximum population size.
+
+![Illustration of generalised logistil function  sigmoid curve.](http://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png/220px-Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png)
+![pop_size_fitness_eqn.png](pop_size_fitness_eqn.png)
+
+  * `<declineRate>`
+: a positive number indicating how previous fitness value is
+discounted.
+
+  * `<maxPopulationSize>`
+: a positive integer indicating where the sigmoid function flattens at
+the top end.
+
+An example of a population size dependent fitness factor.
+```
+<populationSizeDependentFitness>
+	<feature>PR</feature>
+	<sites>1-30</sites>
+	<declineRate>0.005</declineRate>
+	<maxPopulationSize>50000</maxPopulationSize>
+</populationSizeDependentFitness>
+```
+
 ## The replication operator: `<replicator>` ##
 
 The replicator defines how a child genome is created given one or more
