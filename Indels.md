@@ -48,55 +48,135 @@ replication of a parent genome.  For each reproductive event, multiple
 base substitutions may occur but only a single insertion or deletion
 is allowed.
 
+`<insertprob>` and `<deleteprob>` elements configure the probability
+of an insertion or deletion event occuring per replication.  These may
+be set to the same values with `<indelprob>`.  To ensure that only
+zero or one indel occurs at each replication, a single value sampled
+from an appropriately scaled uniform distribution is used to decide
+between an insertion, deletion or no indel event, according to the
+specified probabilities.  If an indel occurs, the position of that
+event is unifomly sampled from positions across the the genome.  If
+unspecified, these probabilities default to zero.
+
 The `model` attribute in the `<indelmodel>` element specifies the
 distribution of indel lengths. Currently only a
 (Negative-Binomial)[https://en.wikipedia.org/wiki/Negative_binomial_distribution]
 distribution of indel lengths is supported, but additional length
-distributions are planned. The  length distribution is
-parameterized through values in the `<indelmodel>` element.  In the
-example above, the Negative-Binomial distributions is supplied with
-two parameters, `q=0.4` and `r=1`.
-
-Like substitutions, the probability of insertion and deletion events
-are configured as a rate per nucleotide per generation.  At
-each reproduction of a parent genome, a single insertion or deletion
-event might occur after substitution mutations, according to the
-specified frequency and genome length.
-
-`<insertprob>` and `<deleteprob>` are the rates per nucleotide of an insertion or deletion events.
-
-To ensure that only zero or one indel occurs at each generation, a
-single value sampled from an appropriately scaled uniform distribution
-is used to decide between an insertion, deletion or no indel event,
-according to the specified rates.  If an indel event occurs, the
-position of that event is randomly selected from a unfirom
-distribution of positions across the the genome.
-
-These may be separately configured with the `<insertprob>` and
-`<deleteprob>` rates, or they may both be set to the same values with
-`<indelprob>`.
+distributions are planned. The length distribution is parameterized
+through values in the `<indelmodel>` element.  In the example above,
+the Negative-Binomial distributions is supplied with two parameters,
+`q=0.4` and `r=1`.
 
 
-They default to 0 if not set.
+## Fitness Constraints ##
 
-## Impact on Fitness Constraints ##
+In the nomenclature of SANTA config files, `<feature>` elements are
+define regions of a genome roughly corresponding to a gene.  Features,
+along with factors, anchor fitness functions to specific ragions of
+the genome.  When the only mutations are substitutions, features never
+move and once defined on founder genomes, are also valid on all
+descendants.
 
-A critical assumption of the `SANTA-sim` implementation is that viral
-genomes never change length.  This nearly pervasive assumption
-facilitates specification of fitness functions through coordinates on
-founder genomes.  Fitness factors like `<purifyingFitness>` and
-`<populationSizeDependentFitness>` apply fitness criteria over ranges
-of gene-relative coordinates (nucleotide or amino acid).  Genes are
-defined over genomic coordinates specified in `<feature>` elements,
-always in nucleotides. In the absence of indels, genomic coordinates
-never change, and a mapping from gene-relative fitness ranges to
-genomic coordinates is static for the life of the simulation.
+Fitness factors define sub-regions of features over which specific scoring
+functions are applied to assess the viability of each new genome.
+Examples of fitness factors are `<purifyingFitness>`,
+ `<empiricalFitness>`,  and
+`<populationSizeDependentFitness>`.  Factors are defined with
+feature-relative coordinates in units of nucleotides or amino acids.
+(The alphabet is actually specified are part of the feature `<type>` definition.)
 
-Indel events invalidate many of the assumptions about the static
-genome coordinates.  Whenever an indel event changes a viral genome,
-some or all of the `<feature>` coordinates may need to change.  The
-challenge in adding indel support to SANTA-sim was defining and
-implementing exactly how feature and fitness factors shift as indels
-chance the underlying nucleotide sequence.
+Shown below is an example of some feature definitions and factor
+definitions.
 
-`<feature>` coordinates define gene boundaries.  
+```
+    <genome>
+        <feature>
+            <name>PR</name>
+            <type>aminoAcid</type>
+            <coordinates>27-116</coordinates>
+        </feature>
+        <feature>
+            <name>CDS</name>
+            <type>aminoAcid</type>
+            <coordinates>1-609</coordinates>
+        </feature>
+    </genome>
+
+    <fitnessFunction>
+        <purifyingFitness>
+            <feature>CDS</feature>
+            <sites>1-203</sites>
+            <fitness>
+                <lowFitness>0.9</lowFitness>
+                <minimumFitness>0.1</minimumFitness>
+            </fitness>
+        </purifyingFitness>
+        <populationSizeDependentFitness>
+            <feature>PR</feature>
+            <sites>1-30</sites>
+            <declineRate>0.005</declineRate>
+            <maxPopulationSize>50000</maxPopulationSize>
+        </populationSizeDependentFitness>
+    </fitnessFunction>
+
+```
+
+## Impact on Features ##
+
+Indel mutations invalidate the assumption of a static genome length,
+necessitating active maintenance of feature coordinates.  Clearly if
+nucleotides are being inserted or deleted in the genome, the features
+defined on that genome will have to shift or change size in response.
+The challenge in adding indel support to SANTA-sim was defining
+exactly how feature and fitness factors change as indels change the
+underlying nucleotide sequence.
+
+Of critical importance is determining where an indel begins with
+respect to a feature.  If we picture the genome laid out
+left-to-right, insertions to the left of a feature will shift that
+feature to the right without affecting its size.  Similarly deletions
+that occur entirely to the left of feature will 
+shift the feature to the left.
+
+![figures/insert-left.png](figures/insert-left.png)
+
+Insertions that land in the middle of a feature will expand a feature
+length without affecting its start position.  Deletions entirely within
+a feature will shrink the feature without affecting its position.
+
+![figures/insert-middle.png](figures/insert-middle.png)
+
+Insertions immediately to the left or right of a feature do not extend
+the feature.
+
+Overlapping deletions are more complicated as they can simultaneously affect a feature's size and
+position, as in this example.
+
+![figures/delete-left.png](figures/delete-left.png)
+
+Some features consist of multiple fragments, e.g.
+```
+        <feature>
+            <name>Example</name>
+            <coordinates>10-35,100-150</coordinates>
+        </feature>
+```
+
+The rules for adjusting features apply equally to each
+individual fragment as well.
+
+## Impact on Factors ##
+
+As described above, factors are feature-specific
+regions over which fitness functions are applied.  For example, site-specific factors like `<purifyingFitness>`
+or `<empiricalFitness>` will lethally penalize genomes that have STOP
+codons within their defined regions.  Factors defined on amino-acid
+features are presumed to be "in-frame".
+
+- provide simple example of a fector definition.
+- show that indels do not affect factors with a diagram.
+- what happens to factors defined over portions of features that
+  no longer exist?
+
+- what about corner cases?  When hapens if an indel removes the last
+  elements of a feature?
