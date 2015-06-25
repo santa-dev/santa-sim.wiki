@@ -240,7 +240,7 @@ An example of a population definition:
 ### Population size: `<populationSize>` ###
 
 The number of individuals in the population. Simulation speed is
-roughly _N_ log _N_ to the population size _N_. **TODO: check this!**
+roughly _N_ log _N_ for a population size of _N_. **TODO: check this!**
 
 ### Inoculum: `<inoculum>` ###
 
@@ -277,6 +277,7 @@ An empty
 function: the fitness of all individuals is the same, regardless of
 their genome sequence.
 
+<!-- CSW: these are contiguous sites, right? -->
 Each factor applies to a selection of sites within a single genome feature.
 
 An example of a fitness function block (with two factors):
@@ -381,17 +382,18 @@ rank the states from most to least fit, and separately define a way to
 assign the fitness values to this rank. To reflect that some states
 are completely lethal, the ranking also defines a _probable_ set of
 states.
+<!-- CSW: Let's put a definition of probable here... still a bit opaque -->
 
 For each site, the different possible states (4 nucleotides or 20
 amino acids) are ordered according to a `<rank>` definition and these
-states are then assigned a fitness, according to a `<fitness>` definition.
+ranks are then assigned a fitness, according to a `<fitness>` definition.
 
 Optionally, in a `<fluctuate>` block, you may define a process which, at
 random time points, makes another state the most fit. In this way, the
 purifying fitness function may be used to cause a non-stationary
 positive selection.
 
-An example of a purifying fitness function block:
+An example purifying fitness function block:
 
 ```
 <purifyingFitness>
@@ -485,7 +487,7 @@ The fitness function is controlled by a single parameter:
   * `<shape>`
 : a positive number indicating how severe more frequent alleles are punished: e.g. 0.5 for square root function, 1 for linear, 2 for quadratic, ...
 
-![frequency_dependent_fitness.png](frequency_dependent_fitness.png)
+![figures/frequency_dependent_fitness.png](frequency_dependent_fitness.png)
 
 ### Age dependent fitness function: `<ageDependentFitness>` ###
 
@@ -517,7 +519,7 @@ The fitness function is controlled by a single parameter:
   * `<declineRate>`
 : a positive number indicating how severe older alleles are punished in terms of fitness.
 
-![age_dependent_fitness_2.png](age_dependent_fitness_2.png)
+![figures/age_dependent_fitness_2.png](age_dependent_fitness_2.png)
 
 ### Exposure dependent fitness function: `<exposureDependentFitness>` ###
 
@@ -564,8 +566,8 @@ function](http://en.wikipedia.org/wiki/Generalised_logistic_function)
 parameterized by the average fitness in the previous generation, the
 decline rate, and the maximum population size.
 
-![Illustration of generalised logistil function  sigmoid curve.](http://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png/220px-Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png)
-![pop_size_fitness_eqn.png](pop_size_fitness_eqn.png)
+![figures/Illustration of generalised logistic function sigmoid curve.](http://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png/220px-Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png)
+![figures/pop_size_fitness_eqn.png](pop_size_fitness_eqn.png)
 
   * `<declineRate>`
 : a positive number indicating how previous fitness value is
@@ -796,6 +798,8 @@ population at a given generation. It has the following properties:
 (**true** or **false**): whether a consensus sequence should be synthesized and stored, rather than the full alignment (false by default).
 
 ### Sampling statistics: `<statistics>` ###
+
+<!-- CSW: wouldn't this be better as `mean_diversity` rather than **mean`_`diversity**?  -->
 
 The statistics sampler dumps some common population genetic statistics:
   * **mean`_`diversity**: mean nucleotide sequence diversity (estimated from a sample of 10 random sequences)
