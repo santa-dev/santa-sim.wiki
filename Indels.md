@@ -11,16 +11,16 @@ Configuration and specification of the indel model is Inspired by [Inelible](htt
 # Introduction #
 
 Many virus species rely upon RNA polymerases or reverse-transcriptases for
-reproduction.  These error-prone enzymes are a frequent source of 
-mutations during replication thayt can have a significant impact on viral evolution.
-Errors introduced by  polymerases include substitutions, random insertions or
+reproduction.  These error-prone enzymes are a frequent source of
+mutations during replication that can have a significant impact on viral evolution.
+Errors introduced by polymerases include substitutions, random insertions or
 deletions, or stuttering and repeated motifs.  These are not
-only a source of evolutionary diversity, but also a lethal constraint
-on viral lineages.
+only a source of evolutionary diversity, but also can produce non-functional
+virions.
 
 `SANTA-sim` was written to model viral evolution diversified by
 substitutions and constrained by a broad palette of fitness functions.
-Insertions and deletions (indels) in viral genomes were not originally supported 
+Insertions and deletions (indels) in viral genomes were not originally supported
 by `SANTA-sim` as doing so can be very difficult to simulate
 efficiently.
 
@@ -49,7 +49,7 @@ base substitutions may occur but only a single insertion or deletion
 is allowed.
 
 `<insertprob>` and `<deleteprob>` elements configure the probability
-of an insertion or deletion event occuring per replication.  These may
+of an insertion or deletion event occurring per replication.  These may
 be set to the same values with `<indelprob>`.  To ensure that only
 zero or one indel occurs at each replication, a single value sampled
 from an appropriately scaled uniform distribution is used to decide
@@ -135,8 +135,9 @@ Of critical importance is determining where an indel begins with
 respect to a feature.  If we picture the genome laid out
 left-to-right, insertions to the left of a feature will shift that
 feature to the right without affecting its size.  Similarly deletions
-that occur entirely to the left of feature will 
-shift the feature to the left.
+that occur entirely to the left of feature will
+shift the feature to the left. For example, with our example feature
+"CDS",
 
 ![figures/insert-left.png](figures/insert-left.png)
 
@@ -148,6 +149,8 @@ a feature will shrink the feature without affecting its position.
 
 Insertions immediately to the left or right of a feature do not extend
 the feature.
+
+<!-- CSW: Overlapping deletions? I thought we only had one per generation. -->
 
 Overlapping deletions are more complicated as they can simultaneously affect a feature's size and
 position, as in this example.
@@ -169,14 +172,14 @@ individual fragment as well.
 
 As described above, factors are feature-specific
 regions over which fitness functions are applied.  For example, site-specific factors like `<purifyingFitness>`
-or `<empiricalFitness>` will lethally penalize genomes that have STOP
+or `<empiricalFitness>` will lethally penalize genomes that have stop
 codons within their defined regions.  Factors defined on amino-acid
 features are presumed to be "in-frame".
 
-- provide simple example of a fector definition.
+- provide simple example of a factor definition.
 - show that indels do not affect factors with a diagram.
 - what happens to factors defined over portions of features that
   no longer exist?
 
-- what about corner cases?  When hapens if an indel removes the last
+- what about corner cases?  When happens if an indel removes the last
   elements of a feature?
