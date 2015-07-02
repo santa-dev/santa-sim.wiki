@@ -3,7 +3,7 @@ Indel code is checked in to the `csw-indel` branch of `git@github.com:santa-dev/
 
 There is a sample configuration file in `examples/indel_test.xml`
 
-Configuration and specification of the indel model is Inspired by [Inelible](http://mbe.oxfordjournals.org/content/26/8/1879.abstract).
+Configuration and specification of the indel model is Inspired by [Indelible](http://mbe.oxfordjournals.org/content/26/8/1879.abstract).
 
 --
 <small>Fletcher, W. and Yang, Z. 2009. INDELible: a flexible simulator of biological sequence evolution. Mol. Biol. and Evol. 2009 26(8):1879-1888</small>
@@ -24,7 +24,7 @@ Insertions and deletions (indels) in viral genomes were not originally supported
 by `SANTA-sim` as doing so can be very difficult to simulate
 efficiently.
 
-We have added a protoype indel mutation model to `SANTA-sim` in order
+We have added a prototype indel mutation model to `SANTA-sim` in order
 to assess the impact on performance and to more closely mimic the
 evolutionary behavior of retroviruses like HIV-1.
 
@@ -55,7 +55,7 @@ zero or one indel occurs at each replication, a single value sampled
 from an appropriately scaled uniform distribution is used to decide
 between an insertion, deletion or no indel event, according to the
 specified probabilities.  If an indel occurs, the position of that
-event is unifomly sampled from positions across the the genome.  If
+event is uniformly sampled from positions across the the genome.  If
 unspecified, these probabilities default to zero.
 
 The `model` attribute in the `<indelmodel>` element specifies the
@@ -159,10 +159,10 @@ position, as in this example.
 
 Some features consist of multiple fragments, e.g.
 ```
-        <feature>
-            <name>Example</name>
-            <coordinates>10-35,100-150</coordinates>
-        </feature>
+<feature>
+   <name>Example</name>
+   <coordinates>10-35,100-150</coordinates>
+</feature>
 ```
 
 The rules for adjusting features apply equally to each
@@ -172,9 +172,47 @@ individual fragment as well.
 
 As described above, factors are feature-specific
 regions over which fitness functions are applied.  For example, site-specific factors like `<purifyingFitness>`
-or `<empiricalFitness>` will lethally penalize genomes that have stop
+or `<empiricalFitness>` will lethally penalize genomes that have STOP
 codons within their defined regions.  Factors defined on amino-acid
-features are presumed to be "in-frame".
+features are presumed to start "in-frame".
+
+```
+    <genome>
+        <length>63</length>
+        <sequences>
+		GAGTAGTAG**AATCTATGAATAAAGAATTAA**AGAAAATTATAGGACAGGTAAGAGATCAGGCTG
+        </sequences>
+        <feature>
+            <name>PR</name>
+            <type>aminoAcid</type>
+            <coordinates>10-30</coordinates>
+        </feature>
+    </genome>
+    <fitnessFunction>
+        <purifyingFitness>
+            <feature>CDS</feature>
+            <sites>1-2</sites>
+            <rank>
+                <order>chemical</order>
+                <breakTies>random</breakTies>
+            </rank>
+            <fitness>
+                <lowFitness>0.9</lowFitness>
+                <minimumFitness>0.1</minimumFitness>
+            </fitness>
+        </purifyingFitness>
+    </fitnessFunction>
+
+```
+
+Unlike features, the position of a fitness factor is not affected by
+insertions or deletions, since the coordinates are relative to the
+start of the the feature.  For example, a factor defined over the
+first two amino acids of a feature will still constrain the first two
+amino acids, even if the feature is shrunk or shifted.
+
+If a feature shrinks so much that factors extend beyond the feature, those
+sites will have a neutral impact on fitness.
 
 - provide simple example of a factor definition.
 - show that indels do not affect factors with a diagram.
