@@ -24,7 +24,7 @@ Insertions and deletions (indels) in viral genomes were not originally supported
 by `SANTA-sim` as doing so can be very difficult to simulate
 efficiently.
 
-We have added a protoype indel mutation model to `SANTA-sim` in order
+We have added a prototype indel mutation model to `SANTA-sim` in order
 to assess the impact on performance and to more closely mimic the
 evolutionary behavior of retroviruses like HIV-1.
 
@@ -55,7 +55,7 @@ zero or one indel occurs at each replication, a single value sampled
 from an appropriately scaled uniform distribution is used to decide
 between an insertion, deletion or no indel event, according to the
 specified probabilities.  If an indel occurs, the position of that
-event is unifomly sampled from positions across the the genome.  If
+event is uniformly sampled from positions across the genome.  If
 unspecified, these probabilities default to zero.
 
 The `model` attribute in the `<indelmodel>` element specifies the
@@ -72,7 +72,7 @@ the Negative-Binomial distributions is supplied with two parameters,
 
 In the nomenclature of SANTA config files, `<feature>` elements are
 define regions of a genome roughly corresponding to a gene.  Features,
-along with factors, anchor fitness functions to specific ragions of
+along with factors, anchor fitness functions to specific regions of
 the genome.  When the only mutations are substitutions, features never
 move and once defined on founder genomes, are also valid on all
 descendants.
@@ -156,7 +156,7 @@ The rules for adjusting features apply to each individual fragment as well.
 
 ## Impact on Factors ##
 
-As described above, factors are regions defined on features over which fitness scoring functions are applied.   
+As described above, factors are regions defined on features over which fitness scoring functions are applied.
 
 For example, the following configuration defines a factor that applies a purifying selection fitness function over a region of the `CDS` feature from the first nucleotide to the ninth.   The `<sites>` coordinates are inclusive 1-based nucleotide positions relative to the start of the feature.
 
@@ -178,7 +178,7 @@ For example, the following configuration defines a factor that applies a purifyi
 </fitnessFunction>
 ```
 
-Factor coordinates are not affected by indels.  They are defined by feature-relative coordinates and do not need to change as long as the underlying feature coordinates are adjusted.  For example, the highlighted region in the figure below shows how factor coordinates respond as the underlying feature is affected by indels.  At all times the factor is defined as beginning at the third position in the feature and ending at the sixth.  Although the underlying features shifts and changes size, the factor does not.
+Factor coordinates are not affected by indels.  They are defined by feature-relative coordinates and do not need to change as long as the underlying feature coordinates are adjusted.  For example, the highlighted region in the figure below shows how factor coordinates respond as the underlying feature is affected by indels.  At all times the factor is defined as beginning at the third position in the feature and ending at the sixth.  Although the underlying features shift and change size, the factor does not.
 
 ![Factors are unaffected by indels](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/factor-indel.png)
 
@@ -186,7 +186,7 @@ Indels may cause a feature to shrink such that factors fall outside the boundari
 
 ## Changes in Fitness values ##
 
-For each insertion, deletion or substitution on a  genome, there is a corresponding change in fitness.   `SANTA-sim` tracks fitness changes on a per-site basis.  That is, a substitution at a site will cause a record to be created that notes the position, the previous base at the site, an the new base at the site.  In this way the fitness score for that genome can be quickly updated without reevaluating fitness across the entire genome.  Substitutions are relatively straight-forward to implement in this scheme, but indels again present challenges for this fitness model.
+For each insertion, deletion or substitution on a  genome, there is a corresponding change in fitness.   `SANTA-sim` tracks fitness changes on a per-site basis.  That is, a substitution at a site will cause a record to be created that notes the position, the previous base at the site, and the new base at the site.  In this way the fitness score for that genome can be quickly updated without reevaluating fitness across the entire genome.  Substitutions are relatively straight-forward to implement in this scheme, but indels again present challenges for this fitness model.
 
 A primary challenge is that indels can have fitness repercussions across multiple sites at once, even beyond the boundaries of the indel itself.    In the figure below, two factors are represented by the yellow and red highlighted regions.  After a deletion, the feature shrinks and the content in the region bounded by the red factor changes.  Thus a region seemingly disconnected from the indel event requires a change in fitness score.
 
