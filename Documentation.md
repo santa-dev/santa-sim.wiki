@@ -322,6 +322,31 @@ This may be overridden by:
   * `<sites>`
 : A comma separated list of single sites or site ranges within the feature. Note that if the feature is an amino acid feature, this refers to amino acid sites, while if the feature is a nucleotide feature, this refers to nucleotide sites.
 
+### Fitness factors ###
+
+There are seven pre-defined fitness factors that may be combined to
+form a fitness function:
+
+| element                                                                                                          | description                                                                                     |
+|:-----------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------|
+| [`<neutralFitness>`]()                                                                                           | the fitness of all individuals is the same, regardless of their genome sequence.                |
+| [`<purifyingFitness>`](#purifying-fitness-function-purifyingfitness)                                             | per-sites fitness is determined from list of ranked states, with some states considered lethal. |
+| [`<frequencyDependentFitness>`](#frequency-dependent-fitness-function-frequencydependentfitness)                 | fitness is a function of allele abundance                                                       |
+| [`<ageDependentFitness>`](#age-dependent-fitness-function-agedependentfitness)                                   | fitness is a function of allele age                                                             |
+| [`<exposureDependentFitness>`](#exposure-dependent-fitness-function-exposuredependentfitness)                    |                                                                                                 |
+| [`<empiricalFitness>`](#empirical-fitness-function-empiricalfitness)                                             | per-site fitness determined by static values assigned to each state                             |
+| [`<populationSizeDependentFitness>`](#population-size-dependent-fitness-function-populationsizedependentfitness) |                                                                                                 |
+
+### Neutral fitness function: `<neutralFitness>` ###
+
+This element is included for completeness, although it is not strictly
+necessary to explitly identify sites subject to neutral fitness. The
+Neutral fitness is the default factor applied to any part of a feature
+that is otherwise not captured by another fitness factor.  Under
+Neutral fitness, all individuals have the same fitness, regardless of
+their genome sequence.
+
+
 ### Empirical fitness function: `<empiricalFitness>` ###
 
 This fitness function defines the fitness for each state, and acts on each site individually.
