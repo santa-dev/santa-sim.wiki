@@ -66,9 +66,12 @@ through values in the `<indelmodel>` element.  In the example above,
 the Negative-Binomial distributions is supplied with two parameters,
 `q=0.4` and `r=1`.
 
+The length of indels is restricted to integer codon multiples.  In this way features are never thrown out of frame and
+updating fitness calculations is greatly simplified.
+
 [1]  <small> src/sanata/simulator/mutator/NucleotideMutator.java:124</small>
 
-## Fitness Constraints ##
+## Fitness Constraints
 #### Defining Features and Factors
 
 In the nomenclature of SANTA config files, `<feature>` elements are
