@@ -8,7 +8,7 @@ Configuration and specification of the indel model is Inspired by [Inelible](htt
 --
 <small>Fletcher, W. and Yang, Z. 2009. INDELible: a flexible simulator of biological sequence evolution. Mol. Biol. and Evol. 2009 26(8):1879-1888</small>
 
-# Introduction #
+# Introduction
 
 Many virus species rely upon RNA polymerases or reverse-transcriptases for
 reproduction.  These error-prone enzymes are a frequent source of
@@ -28,7 +28,7 @@ We have added a prototype indel mutation model to `SANTA-sim` in order
 to assess the impact on performance and to more closely mimic the
 evolutionary behavior of retroviruses like HIV-1.
 
-## Configuration ##
+## Configuration
 
 Indels are specified as part of the `<nucleotideMutator>` element in  `santa` config files.
 
@@ -54,21 +54,22 @@ be set to the same values with `<indelprob>`.  To ensure that only
 zero or one indel occurs at each replication, a single value sampled
 from an appropriately scaled uniform distribution is used to decide
 between an insertion, deletion or no indel event, according to the
-specified probabilities.  If an indel occurs, the position of that
+specified probabilities.<sup>1</sup>  If an indel occurs, the position of that
 event is uniformly sampled from positions across the genome.  If
-unspecified, these probabilities default to zero.
+unspecified, `<insertprob>` and `<deleteprob>` default to zero.
 
 The `model` attribute in the `<indelmodel>` element specifies the
-distribution of indel lengths. Currently only a
-(Negative-Binomial)[https://en.wikipedia.org/wiki/Negative_binomial_distribution]
-distribution of indel lengths is supported, but additional length
+distribution of indel lengths. Currently only a [Negative-Binomial](https://en.wikipedia.org/wiki/Negative_binomial_distribution)
+distribution is supported, but additional length
 distributions are planned. The length distribution is parameterized
 through values in the `<indelmodel>` element.  In the example above,
 the Negative-Binomial distributions is supplied with two parameters,
 `q=0.4` and `r=1`.
 
+[1]  <small> src/sanata/simulator/mutator/NucleotideMutator.java:124</small>
 
 ## Fitness Constraints ##
+#### Defining Features and Factors
 
 In the nomenclature of SANTA config files, `<feature>` elements are
 define regions of a genome roughly corresponding to a gene.  Features,
@@ -85,7 +86,7 @@ Examples of fitness factors are `<purifyingFitness>`,
 feature-relative coordinates in units of nucleotides or amino acids.
 (The alphabet is actually specified are part of the feature `<type>` definition.)
 
-Shown below is an example of some feature definitions and factor
+Shown below is an example of some feature and factor
 definitions.
 
 ```
@@ -121,15 +122,15 @@ definitions.
 
 ```
 
-## Impact of Indels on Features ##
+## Impact of Indels on Features
 
-Indel mutations invalidate the assumption of a static genome length.  Clearly if nucleotides are being inserted or deleted in the genome, the features defined on that genome will have to shift or change size in response. The challenge in adding indel support to SANTA-sim was defining exactly how feature and fitness factors change as indels change the underlying nucleotide sequence.
+Indel mutations invalidate the assumption of a static genome length.  Clearly if nucleotides are being inserted or deleted in the genome, the features defined on that genome will have to shift or change size in response. The challenge in adding indel support to SANTA-sim was defining exactly how feature and fitness factors respond as indels change the underlying nucleotide sequence.
 
-Of critical importance is determining where an indel begins with respect to a feature.  If we picture the genome laid out left-to-right, insertions to the left of a feature will shift that feature to the right without affecting its size.  Similarly deletions that occur entirely to the left of feature will shift the feature to the left. For example, the example feature ``CDS`` is shifted to the right by this insertion,
+Of critical importance is determining where an indel begins with respect to a feature.  If we picture the genome laid out left-to-right, insertions to the left of a feature will shift that feature to the right without affecting its size.  Similarly deletions that occur entirely to the left of feature will shift the feature to the left. For example, in this figure the feature ``CDS`` is shifted to the right by an insertion,.   It covers exactly the same nucleotides before and after the insertion event.
 
 ![figures/insert-left.png](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/insert-left.png)
 
-Insertions that land in the middle of a feature will expand a feature
+Insertions that land in the middle of a feature will extend the feature
 length without affecting its start position.  Deletions entirely within
 a feature will shrink the feature without affecting its position.  It is possible for a feature to shrink to nothing, in which case it cannot be resurrected regardless of insertion events that may occur in the future.
 
@@ -138,23 +139,21 @@ a feature will shrink the feature without affecting its position.  It is possibl
 
 Insertions immediately to the left or right of a feature do not extend the feature and can only shift the feature on one direction or another.
 
-<!-- CSW: Overlapping deletions? I thought we only had one per generation. -->
-
 Deletions overlapping the start or end of a feature are more complicated as they can simultaneously affect a feature's size and position, as in this example.
 
 ![figures/delete-left.png](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/delete-left.png)
 
 Some features consist of multiple fragments, e.g.
 ```
-        <feature>
-            <name>Example</name>
-            <coordinates>10-35,100-150</coordinates>
-        </feature>
+<feature>
+     <name>Example</name>
+     <coordinates>10-35,100-150</coordinates>
+</feature>
 ```
 
 The rules for adjusting features apply to each individual fragment as well.
 
-## Impact on Factors ##
+## Impact on Factors
 
 As described above, factors are regions defined on features over which fitness scoring functions are applied.
 
@@ -184,12 +183,21 @@ Factor coordinates are not affected by indels.  They are defined by feature-rela
 
 Indels may cause a feature to shrink such that factors fall outside the boundaries of that feature.  Fitness functions are not defined on sites outside the boundaries of their underlying feature, and such sites will be silently ignored.  If the feature grows again to encompass the factor, those sites will again be well-defined.
 
-## Changes in Fitness values ##
+## Changes in Fitness Values
 
 For each insertion, deletion or substitution on a  genome, there is a corresponding change in fitness.   `SANTA-sim` tracks fitness changes on a per-site basis.  That is, a substitution at a site will cause a record to be created that notes the position, the previous base at the site, and the new base at the site.  In this way the fitness score for that genome can be quickly updated without reevaluating fitness across the entire genome.  Substitutions are relatively straight-forward to implement in this scheme, but indels again present challenges for this fitness model.
 
-A primary challenge is that indels can have fitness repercussions across multiple sites at once, even beyond the boundaries of the indel itself.    In the figure below, two factors are represented by the yellow and red highlighted regions.  After a deletion, the feature shrinks and the content in the region bounded by the red factor changes.  Thus a region seemingly disconnected from the indel event requires a change in fitness score.
+A primary challenge is that indels can have fitness repercussions across multiple sites, even beyond the boundaries of the indel itself.    In the figure below, two factors are represented by the yellow and red highlighted regions.  After a deletion, the feature shrinks and the content bounded by the red factor changes.  Thus a region seemingly disconnected from the indel event requires a change in fitness score.
 
 ![Fitness changes beyond indel](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/factor-fitness.png)
 
-Perhaps the simplest way to handle updates to the fitness scores after an indel event is to re-evaluate the fitness score across the entire genome.<!--se_discussion_list:{"69ZrLcpPcIjkn1vzW0NDF5Bc":{"selectionStart":6461,"selectionEnd":6539,"commentList":[{"author":"csw","content":"Sorry, I means deletions overlapping a feature, an opposed to being entirely contained within the feature."}],"discussionIndex":"69ZrLcpPcIjkn1vzW0NDF5Bc"}}-->
+The new indel feature does not try to be clever in updating fitness functions.  Whenever a deletion or insertion event occurs, the fitness cache for the genome is deleted and the fitness value is recalculated across the entire genome.
+
+
+## Unimplemented Features
+
+ - Indels are only implemented for derivatives of the `SimpleGenome`
+   class.  `CompactGenome` does not yet have indel support.
+ - Distance calculations 
+ - Calculation of consensus sequences through `BaseGenePool::getConsensusSequence90` is not yet supported.
+
