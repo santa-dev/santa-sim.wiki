@@ -58,35 +58,26 @@ specified probabilities.<sup>1</sup>  If an indel occurs, the position of that
 event is uniformly sampled from positions across the genome.  If
 unspecified, `<insertprob>` and `<deleteprob>` default to zero.
 
-The `model` attribute in the `<indelmodel>` element specifies the
-distribution of indel lengths. Currently only a [Negative-Binomial](https://en.wikipedia.org/wiki/Negative_binomial_distribution)
-distribution is supported, but additional length
-distributions are planned. The length distribution is parameterized
-through values in the `<indelmodel>` element.  In the example above,
-the Negative-Binomial distributions is supplied with two parameters,
-`q=0.4` and `r=1`.
+The `model` attribute in the `<indelmodel>` element specifies the distribution of indel lengths.
+Currently only a [Negative-Binomial](https://en.wikipedia.org/wiki/Negative_binomial_distribution) distribution is supported, but additional length distributions are planned.
+The length distribution is parameterized through values in the `<indelmodel>` element.  In the example above, the Negative-Binomial distributions is supplied with two parameters,`q=0.4` and `r=1`.
 
-The length of indels is restricted to integer codon multiples.  In this way features are never thrown out of frame and
-updating fitness calculations is greatly simplified.
+The length of indels is restricted to integer codon multiples to avoid throwing genomes out-of-frame.
+It is assumed that virtualy all out-of-frame indels would result in non-productive transcripts.
+Avoiding production of those transcripts in the first place simplifies fitness calculations and speeds up the simulation.
 
 [1]  <small> src/sanata/simulator/mutator/NucleotideMutator.java:124</small>
 
 ## Fitness Constraints
 #### Defining Features and Factors
 
-In the nomenclature of SANTA config files, `<feature>` elements are
-define regions of a genome roughly corresponding to a gene.  Features,
-along with factors, anchor fitness functions to specific regions of
-the genome.  When the only mutations are substitutions, features never
-move and once defined on founder genomes, are also valid on all
-descendants.
+In the nomenclature of SANTA config files, `<feature>` elements are define regions of a genome roughly corresponding to a gene.
+Features, along with factors, anchor fitness functions to specific regions of the genome.
+When the only mutations are substitutions, features never move and once defined on founder genomes, are also valid on all descendants.
 
-Fitness factors define sub-regions of features over which specific scoring
-functions are applied to assess the viability of each new genome.
-Examples of fitness factors are `<purifyingFitness>`,
- `<empiricalFitness>`,  and
-`<populationSizeDependentFitness>`.  Factors are defined with
-feature-relative coordinates in units of nucleotides or amino acids.
+Fitness factors define sub-regions of features over which specific scoring functions are applied to assess the viability of each new genome.
+Examples of fitness factors are `<purifyingFitness>`, `<empiricalFitness>`,  and `<populationSizeDependentFitness>`.
+Factors are defined with feature-relative coordinates in units of nucleotides or amino acids.
 (The alphabet is actually specified are part of the feature `<type>` definition.)
 
 Shown below is an example of some feature and factor
@@ -127,15 +118,30 @@ definitions.
 
 ## Impact of Indels on Features
 
-Indel mutations invalidate the assumption of a static genome length.  Clearly if nucleotides are being inserted or deleted in the genome, the features defined on that genome will have to shift or change size in response. The challenge in adding indel support to SANTA-sim was defining exactly how feature and fitness factors respond as indels change the underlying nucleotide sequence.
+Indel mutations invalidate the assumption of a static genome length.
+Clearly if nucleotides are being inserted or deleted in the genome,
+the features defined on that genome will have to shift or change size
+in response. The challenge in adding indel support to SANTA-sim was
+defining exactly how feature and fitness factors respond as indels
+change the underlying nucleotide sequence.
 
-Of critical importance is determining where an indel begins with respect to a feature.  If we picture the genome laid out left-to-right, insertions to the left of a feature will shift that feature to the right without affecting its size.  Similarly deletions that occur entirely to the left of feature will shift the feature to the left. For example, in this figure the feature ``CDS`` is shifted to the right by an insertion,.   It covers exactly the same nucleotides before and after the insertion event.
+Of critical importance is determining where an indel begins with
+respect to a feature.  If we picture the genome laid out
+left-to-right, insertions to the left of a feature will shift that
+feature to the right without affecting its size.  Similarly deletions
+that occur entirely to the left of feature will shift the feature to
+the left. For example, in this figure the feature ``CDS`` is shifted
+to the right by an insertion,.  It covers exactly the same nucleotides
+before and after the insertion event.
 
 ![figures/insert-left.png](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/insert-left.png)
 
-Insertions that land in the middle of a feature will extend the feature
-length without affecting its start position.  Deletions entirely within
-a feature will shrink the feature without affecting its position.  It is possible for a feature to shrink to nothing, in which case it cannot be resurrected regardless of insertion events that may occur in the future.
+Insertions that land in the middle of a feature will extend the
+feature length without affecting its start position.  Deletions
+entirely within a feature will shrink the feature without affecting
+its position.  It is possible for a feature to shrink to nothing, in
+which case it cannot be resurrected regardless of insertion events
+that may occur in the future.
 
 ![figures/insert-middle.png](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/insert-middle.png)
 
