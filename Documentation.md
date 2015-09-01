@@ -397,12 +397,13 @@ To define an empirical fitness function, you need to define:
 
 ### Purifying fitness function: `<purifyingFitness>` ###
 
-A Purifying fitness function assigns fitness values to ordered states according to a piecewise linear model.  For each site, the different possible states (4 nucleotides or 20
-amino acids) are ordered according to a `<rank>` definition and these
-ranks are then assigned a fitness, according to a `<fitness>` definition.
-Fitness value range between 0
+A Purifying fitness function assigns fitness values to ordered states according to a piecewise linear model.
+For each site, the possible states (4 nucleotides or 20
+amino acids) are ordered according to a `<rank>` definition and each state
+is assigned a fitness value according to a `<fitness>` definition.
+Fitness values range between 0
 and 1, where '1' corresponds to the most fit state, and '0' to a
-lethal state. Both the ranking of states and the parameters of the linear model that assign fitness values may be configured for a purifying fitness function.
+lethal state. 
 
 ```
 <purifyingFitness>
@@ -421,13 +422,13 @@ lethal state. Both the ranking of states and the parameters of the linear model 
 ```
 
 
-Optionally, in a `<fluctuate>` block, you may define a process which, at
+Optionally,  a `<fluctuate>` block may define a process which, at
 random time points, makes another state the most fit. In this way, the
 purifying fitness function may be used to cause a non-stationary
 positive selection.
 
 
-#### States ranked from most fit to most deleterious: `<rank>` ####
+#### Ranking states from most fit to most deleterious: `<rank>` ####
 
 The `<rank>` block specifies how the possible states at each site
 are ordered, from most fit to most deleterious, and defines a set of
@@ -453,7 +454,7 @@ _probable_ states.
   when order is _observed_, only the states with non-zero frequency are _probable_;
   when order is based on a partition, only those states in the set with the most frequent state are _probable_.
 
-#### Fitness values assigned to states: `<fitness>` ####
+#### Assigning fitness values to states: `<fitness>` ####
 
 Fitness values are assigned to the ranked states, either by specifying
 a list of fitness values (with `<values>`) or based on a piecewise
@@ -474,6 +475,7 @@ The figure below illustrates assignment of fitness values to the 20 amino acids 
 In this example, `<probableSet>` is used to demarcate low-ranked states which get a minimum fitness value, reflecting low-probability but not lethality.
 
 ![](figures/purifying_fitness.png)
+![](figures/purifying_fitness_graph.png)
 
 #### Creating a non-stationary positive selection: `<fluctuate>` ####
 
