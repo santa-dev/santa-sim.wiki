@@ -397,9 +397,12 @@ To define an empirical fitness function, you need to define:
 
 ### Purifying fitness function: `<purifyingFitness>` ###
 
-A Purifying fitness function assigns fitness values to ordered states according to a piecewise linear model.  For each site, the model assigns a fitness value between 0
+A Purifying fitness function assigns fitness values to ordered states according to a piecewise linear model.  For each site, the different possible states (4 nucleotides or 20
+amino acids) are ordered according to a `<rank>` definition and these
+ranks are then assigned a fitness, according to a `<fitness>` definition.
+Fitness value range between 0
 and 1, where '1' corresponds to the most fit state, and '0' to a
-lethal state. Both the ranking of states and the parameters of the linear model may be configured for a purifying fitness function as follows,
+lethal state. Both the ranking of states and the parameters of the linear model that assign fitness values may be configured for a purifying fitness function.
 
 ```
 <purifyingFitness>
@@ -417,20 +420,6 @@ lethal state. Both the ranking of states and the parameters of the linear model 
 </purifyingFitness>
 ```
 
-The states are the 20 amino acids or 4 nucleotides as determined by the definition of the `<feature>`
-The piecewise linear model is divided into three partitions:  the highest ranked state is always assigned a fitness value of `1`.
-Subsequent states are assigned fitness values that decay linearly to `<lowFitness>`.
-The number of states in the linear decay region is determined by the value of  `<probableSet>`, which may be set explicitly or will be a ssigned a default value.
-States ranked below `<probableSet>` will be assigned a minimum fitness value usually reflecting that those states are completely lethal.
-
-The figure below illustates assignment of fitness values to the 20 amino acids according to the specificed in the sample block above.
-In this example, `<probableSet>` is used to set low-ranked states to a minimum fitness value, reflecting low-probabilty but not lethality.
-
-![](figures/purifying_fitness.png)
-
-For each site, the different possible states (4 nucleotides or 20
-amino acids) are ordered according to a `<rank>` definition and these
-ranks are then assigned a fitness, according to a `<fitness>` definition.
 
 Optionally, in a `<fluctuate>` block, you may define a process which, at
 random time points, makes another state the most fit. In this way, the
@@ -474,7 +463,17 @@ linear model (with `<lowFitness>` and `<minimumFitness>`):
 : A decreasing list of relative fitness values (4 for a nucleotide feature or 20 for an amino acid feature), all between 0 and 1, separated by white-space (space or new-lines). The most fit should be assigned a value of 1.
 
   * `<lowFitness>` _and_ `<minimumFitness>`
-: Defines a piece wise linear model as in the figure below (__TODO__).
+: Defines a piece wise linear model as in the figure above.
+
+The piecewise linear model has three partitions:  the highest ranked state is always assigned a fitness value of `1`.
+Subsequent states are assigned fitness values that decay linearly from `1` to `<lowFitness>`.
+The number of states in the linear decay region is determined by  `<probableSet>`, which may be set explicitly or will be a assigned a default value.
+States ranked below `<probableSet>` will be assigned a minimum fitness value usually reflecting that those states are completely lethal.
+
+The figure below illustrates assignment of fitness values to the 20 amino acids according to the configuration in the sample block above.
+In this example, `<probableSet>` is used to demarcate low-ranked states which get a minimum fitness value, reflecting low-probability but not lethality.
+
+![](figures/purifying_fitness.png)
 
 #### Creating a non-stationary positive selection: `<fluctuate>` ####
 
@@ -550,7 +549,7 @@ The fitness function is controlled by a single parameter:
   * `<declineRate>`
 : a positive number indicating how severe older alleles are punished in terms of fitness.
 
-![figures/age_dependent_fitness_2.png](age_dependent_fitness_2.png)
+![](figures/age_dependent_fitness_2.png)
 
 ### Exposure dependent fitness function: `<exposureDependentFitness>` ###
 
@@ -597,8 +596,8 @@ function](http://en.wikipedia.org/wiki/Generalised_logistic_function)
 parameterized by the average fitness in the previous generation, the
 decline rate, and the maximum population size.
 
-![figures/Illustration of generalised logistic function sigmoid curve.](http://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png/220px-Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png)
-![figures/pop_size_fitness_eqn.png](pop_size_fitness_eqn.png)
+![](http://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png/220px-Generalized_logistic_function_A0_K1_B1.5_Q0.5_%CE%BD0.5_M0.5.png)
+![](figures/pop_size_fitness_eqn.png)
 
   * `<declineRate>`
 : a positive number indicating how previous fitness value is
