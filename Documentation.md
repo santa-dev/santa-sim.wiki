@@ -448,7 +448,7 @@ _probable_ states.
 
   * `<probableSet>`
   : integer index into the ordered list of possible states or state classes at which the piece-wise linear model defined by `<lowFitness>` and `<minimumFitness>` changes value.
-  States prior to the cutoff are assigned an equal share of `1 - <lowFitness>`;  beyond the cutoff states are assigned a fitness value of `<minimumFitness>`.
+  States prior to the cutoff are assigned linearly decreasing fitness values from `1` to `<lowFitness>`;  beyond the cutoff states are assigned a fitness value of `<minimumFitness>`.
 
   Unless the number of probable states are overridden here, it is defined, for each site, based on the order used:
   when order is _observed_, only the states with non-zero frequency are _probable_;
