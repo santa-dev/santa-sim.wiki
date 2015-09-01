@@ -397,26 +397,9 @@ To define an empirical fitness function, you need to define:
 
 ### Purifying fitness function: `<purifyingFitness>` ###
 
-This fitness function defines a purifying selection, which acts on
-each site individually.
-
-For each site, it assigns a fitness to the different states, between 1
+A Purifying fitness function assigns fitness values to ordered states according to a piecewise linear model.  For each site, it assigns a fitness to the different states, between 1
 and 0, where '1' corresponds to the most fit state, and '0' to a
-lethal state. The definition is modular: you need to define a way to
-rank the states from most to least fit, and separately define a way to
-assign the fitness values to this rank. To reflect that some states
-are completely lethal, the ranking also defines a _probable_ set of
-states.
-<!-- CSW: Let's put a definition of probable here... still a bit opaque -->
-
-For each site, the different possible states (4 nucleotides or 20
-amino acids) are ordered according to a `<rank>` definition and these
-ranks are then assigned a fitness, according to a `<fitness>` definition.
-
-Optionally, in a `<fluctuate>` block, you may define a process which, at
-random time points, makes another state the most fit. In this way, the
-purifying fitness function may be used to cause a non-stationary
-positive selection.
+lethal state. Both the ranking of states and the parameters of the linear model may be configured.
 
 An example purifying fitness function block:
 
@@ -427,18 +410,40 @@ An example purifying fitness function block:
     <rank>
         <order>chemical</order>
         <breakTies>ordered</breakTies>
+		<probableSet>12</probableSet>
     </rank>
     <fitness>
-	<lowFitness>0.5</lowFitness>
+	    <lowFitness>0.5</lowFitness>
         <minimumFitness>0.1</minimumFitness>
     </fitness>
 </purifyingFitness>
 ```
 
+The states are the 20 amino acids or 4 nucleotides as determined by the definition of the `<feature>`
+The piecewise linear model has three partions, with the highest ranked state always having a fitness value of `1`.
+Subsequent states are assigned fitness values that decay linearly to `<lowFitness>`.
+The number of states in the linear decay region is determined by the value of  `<probableSet>`, which may be set explicitly or will be a ssigned a default value.
+States ranked below `<probableSet>` will be assigned a minimum fitness value usually reflecting that those states are completely lethal.
+
+This figure illustates the assignment if fitnes values to the 20 amino acids according to the piecewise linear moel specificed in the sample block above.
+In this example `<probableSet>` was used to set low-rank states to a minimum fitness value reflecting low-porbability, but not lethality.
+
+![figures/frequency_dependent_fitness.png](frequency_dependent_fitness.png)
+
+For each site, the different possible states (4 nucleotides or 20
+amino acids) are ordered according to a `<rank>` definition and these
+ranks are then assigned a fitness, according to a `<fitness>` definition.
+
+Optionally, in a `<fluctuate>` block, you may define a process which, at
+random time points, makes another state the most fit. In this way, the
+purifying fitness function may be used to cause a non-stationary
+positive selection.
+
+
 #### States ranked from most fit to most deleterious: `<rank>` ####
 
-Within the rank, it is specified how the possible states at each site
-are ordered from most fit to most deleterious, and defines a set of
+The `<rank>` block specifies how the possible states at each site
+are ordered, from most fit to most deleterious, and defines a set of
 _probable_ states.
 
   * `<order>`
@@ -454,14 +459,17 @@ _probable_ states.
 : configure whether ties should be broken randomly ('random') or should the state order be used ('ordered') when two states would be given the same rank.
 
   * `<probableSet>`
-: when defining `<fitness>` as a piece-wise linear model in terms of `<lowFitness>` and `<minimumFitness>`, only the _probable_ states are not assigned the minimum fitness.
+  : integer index into the ordered list of possible states or state classes at which the piece-wise linear model defined by `<lowFitness>` and `<minimumFitness>` changes value.
+  States prior to the cutoff are assigned an equal share of `1 - <lowFitness>`;  beyond the cutoff states are assigned a fitness value of `<minimumFitness>`.
 
-> Unless the amount of probable states are overridden here, it is defined, for each site, based on the order used: when order is _observed_, only the states with frequency non-zero frequency are _probable_; when order is based on a partition, only those states in the set with the most frequent state are _probable_.
+  Unless the number of probable states are overridden here, it is defined, for each site, based on the order used:
+  when order is _observed_, only the states with non-zero frequency are _probable_;
+  when order is based on a partition, only those states in the set with the most frequent state are _probable_.
 
 #### Fitness values assigned to states: `<fitness>` ####
 
 Fitness values are assigned to the ranked states, either by specifying
-a list of fitness values (with `<values>`) or based on a piece wise
+a list of fitness values (with `<values>`) or based on a piecewise
 linear model (with `<lowFitness>` and `<minimumFitness>`):
 
   * `<values>`
