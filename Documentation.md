@@ -397,11 +397,9 @@ To define an empirical fitness function, you need to define:
 
 ### Purifying fitness function: `<purifyingFitness>` ###
 
-A Purifying fitness function assigns fitness values to ordered states according to a piecewise linear model.  For each site, it assigns a fitness to the different states, between 1
-and 0, where '1' corresponds to the most fit state, and '0' to a
-lethal state. Both the ranking of states and the parameters of the linear model may be configured.
-
-An example purifying fitness function block:
+A Purifying fitness function assigns fitness values to ordered states according to a piecewise linear model.  For each site, the model assigns a fitness value between 0
+and 1, where '1' corresponds to the most fit state, and '0' to a
+lethal state. Both the ranking of states and the parameters of the linear model may be configured for a purifying fitness function as follows,
 
 ```
 <purifyingFitness>
@@ -420,15 +418,15 @@ An example purifying fitness function block:
 ```
 
 The states are the 20 amino acids or 4 nucleotides as determined by the definition of the `<feature>`
-The piecewise linear model has three partions, with the highest ranked state always having a fitness value of `1`.
+The piecewise linear model is divided into three partitions:  the highest ranked state is always assigned a fitness value of `1`.
 Subsequent states are assigned fitness values that decay linearly to `<lowFitness>`.
 The number of states in the linear decay region is determined by the value of  `<probableSet>`, which may be set explicitly or will be a ssigned a default value.
 States ranked below `<probableSet>` will be assigned a minimum fitness value usually reflecting that those states are completely lethal.
 
-This figure illustates the assignment if fitnes values to the 20 amino acids according to the piecewise linear moel specificed in the sample block above.
-In this example `<probableSet>` was used to set low-rank states to a minimum fitness value reflecting low-porbability, but not lethality.
+The figure below illustates assignment of fitness values to the 20 amino acids according to the specificed in the sample block above.
+In this example, `<probableSet>` is used to set low-ranked states to a minimum fitness value, reflecting low-probabilty but not lethality.
 
-![figures/frequency_dependent_fitness.png](frequency_dependent_fitness.png)
+![](figures/purifying_fitness.png)
 
 For each site, the different possible states (4 nucleotides or 20
 amino acids) are ordered according to a `<rank>` definition and these
@@ -520,7 +518,7 @@ The fitness function is controlled by a single parameter:
   * `<shape>`
 : a positive number indicating how severe more frequent alleles are punished: e.g. 0.5 for square root function, 1 for linear, 2 for quadratic, ...
 
-![figures/frequency_dependent_fitness.png](frequency_dependent_fitness.png)
+![](figures/frequency_dependent_fitness.png)
 
 ### Age dependent fitness function: `<ageDependentFitness>` ###
 
