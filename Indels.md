@@ -75,10 +75,11 @@ In the nomenclature of SANTA config files, `<feature>` elements are define regio
 Features, along with factors, anchor fitness functions to specific regions of the genome.
 When the only mutations are substitutions, features never move and once defined on founder genomes, are also valid on all descendants.
 
-Fitness factors define sub-regions of features over which specific scoring functions are applied to assess the viability of each new genome.
+Fitness factors define sub-regions of features over which specific scoring functions are applied.
 Examples of fitness factors are `<purifyingFitness>`, `<empiricalFitness>`,  and `<populationSizeDependentFitness>`.
-Factors are defined with feature-relative coordinates in units of nucleotides or amino acids.
-(The alphabet is actually specified are part of the feature `<type>` definition.)
+Factors are defined with feature-relative coordinates in units of
+nucleotides or amino acids, as specified by the `<type>` definition of
+the Feature.
 
 Shown below is an example of some feature and factor
 definitions.
@@ -131,7 +132,7 @@ left-to-right, insertions to the left of a feature will shift that
 feature to the right without affecting its size.  Similarly deletions
 that occur entirely to the left of feature will shift the feature to
 the left. For example, in this figure the feature ``CDS`` is shifted
-to the right by an insertion,.  It covers exactly the same nucleotides
+to the right by an insertion.  The feature covers exactly the same nucleotides
 before and after the insertion event.
 
 ![figures/insert-left.png](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/insert-left.png)
@@ -201,6 +202,39 @@ A primary challenge is that indels can have fitness repercussions across multipl
 ![Fitness changes beyond indel](https://raw.githubusercontent.com/wiki/santa-dev/santa-sim/figures/factor-fitness.png)
 
 The new indel feature does not try to be clever in updating fitness functions.  Whenever a deletion or insertion event occurs, the fitness cache for the genome is deleted and the fitness value is recalculated across the entire genome.
+
+## Recombination
+
+SANTA implements a model of recombination suitable for modeling HIV-1
+or other single-segment viruses.  The probability of recombination at
+any generation is a product of the probability of multiple infection
+of a single cell and the probability of a template switch during
+replication.  Multiple simulated transitons between templates may
+occur during a single replication.
+
+Prior to the introduction of indel mutations, all genomes were of
+identical length.  Recombination was a relatively simple process of
+deciding the number and positions of break points where one template
+would transition to the other. Template switching occured
+synchronously; moving ahead or back when switching was not allowed.
+The resulting hybrid genome had exactly the same length and features as
+its parents. (Recall that features roughly correspond to genes in a
+real genome.)
+
+With the introduction of simulated indel mutations, co-infecting
+genomes may be of different lengths, and resolving a single set of
+feature definitions in the hybrid product requires careful navigation
+of the feature set in each parent.  Depending on the evolutionary
+history of the parents, recombination may partially or wholly duplicate
+or eliminate features.
+
+Shown below is an illustration of a double recombination
+event between two templates of different lengths. Homologous features
+are represented by like-colored areas on each genome.  The recombined
+product shows the paralogous duplication of one feature and the
+complete elimination of another.
+
+![Recombination](figures/recombination1.png)
 
 
 ## Unimplemented Features
