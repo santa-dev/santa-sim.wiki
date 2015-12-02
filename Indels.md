@@ -205,21 +205,30 @@ The new indel feature does not try to be clever in updating fitness functions.  
 
 ## Recombination
 
-SANTA implements a model of recombination suitable for modeling HIV-1
-or other single-segment viruses.  The probability of recombination at
-any generation is a product of the probability of multiple infection
-of a single cell and the probability of a template switch during
-replication.  Multiple simulated transitons between templates may
-occur during a single replication.
+SANTA implements a simplified model of recombination capable of
+simulating transitions between two templates of single-segment
+viruses.  The probability of recombination at any generation is a
+product of the probability of multiple infection of a single cell and
+the probability of a template switch during replication.
+The number and position of transitions are both chosen from random
+distributions. No attempt is made to identify regions of homology between
+the two genomes.
 
-Prior to the introduction of indel mutations, all genomes were of
-identical length.  Recombination was a relatively simple process of
-deciding the number and positions of break points where one template
-would transition to the other. Template switching occured
-synchronously; moving ahead or back when switching was not allowed.
-The resulting hybrid genome had exactly the same length and features as
-its parents. (Recall that features roughly correspond to genes in a
-real genome.)
+In the absence of indel mutations, all genomes are of identical length
+and recombination is a relatively simple task deciding the number and
+positions of transitions and concatenating the parent fragments into a
+complete hybrid.  A simplifying assumption is that template switching
+occurs synchronously; moving ahead or back when switching templates is
+not allowed.  The resulting hybrid genome has exactly the same length
+and features as its parents. (Recall that features roughly correspond
+to genes in a real genome.)
+
+Shown below is a simulated recombination between two genome of
+identical length that have undergone only substitution mutation.
+Each features identical feature definitions illustrated by 
+colored regions.
+
+![Recombination without indels](figures/recomb-noindel.png)
 
 With the introduction of simulated indel mutations, co-infecting
 genomes may be of different lengths, and resolving a single set of
@@ -228,14 +237,56 @@ of the feature set in each parent.  Depending on the evolutionary
 history of the parents, recombination may partially or wholly duplicate
 or eliminate features.
 
-Shown below is an illustration of a double recombination
-event between two templates of different lengths. Homologous features
-are represented by like-colored areas on each genome.  The recombined
-product shows the paralogous duplication of one feature and the
-complete elimination of another.
+Shown below is an illustration of a double recombination event between
+two templates that have undergone substitution and indel
+mutations. The recombined product shows the paralogous duplication of one feature
+and the complete elimination of another.
 
-![Recombination](figures/recombination1.png)
+<figure>
+	<img src="figures/recombination1.png" alt="Recombination with indels">
+	<figcaption>
+		Figure <b>Recombination with indels</b>: &nbsp;&nbsp; Indel
+		mutations may result in recombining parent genomes of different lengths
+		and feature definitions.  The hybrid product is likely to have
+		a different length than either parent, and may modify, duplicate, or
+		eliminate some feature definitions.
+	</figcaption>
+</figure>
 
+### Homologous Recombination
+
+As described above, simulated recombination is not homology-driven.
+Unlike _in-vivo_ recombination, transition points are selected randomly
+without regard for nucleotide composition.  Viral- or
+cellular-recombination can be more accurately modelled by distributing
+transition points in a homology-aware manner.  Homologous regions can be identified by performing a global alignment
+of the parent genomes before recombination.  The recombined product
+may have a different length than either parent, and feature
+definitions may change length, be duplicated, or disappear altogether.
+
+The figure below shows homologous recombination between two genomes of
+identical length that have been mutated by substitutions but not indels.
+The parent genomes are aligned with one another to identify homologous
+sites in each genome.  When recombined, the hybrid product has a
+different length than either parent and one feature has shifted
+position.
+
+<figure>
+	<img src="figures/recomb-homol.png" alt="Homologous recombination">
+	<figcaption>
+		Figure <b>Homologous recombination</b>: &nbsp;&nbsp; Homologous recombination of
+		identical length genomes with identical feature definitions
+		can produce a hybrid of a different length with modified feature
+		definitions.
+	</figcaption>
+</figure>
+
+Unlike homology-naive recombination, the distribution of break points
+must be aware of the content in each aligned parent to be sure not to
+choose positions at which one of the parents has a gap.  Homologous
+recombination requires pairwise global alignment which may be
+computationally expensive, but is only necessary after the (presumably
+rare) decision to undergo recombination has been made.
 
 ## Unimplemented Features
 
