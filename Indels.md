@@ -66,7 +66,7 @@ The length of indels is restricted to integer codon multiples to avoid throwing 
 It is assumed that virtualy all out-of-frame indels would result in non-productive transcripts.
 Avoiding production of those transcripts in the first place simplifies fitness calculations and speeds up the simulation.
 
-[1]  <small> src/sanata/simulator/mutator/NucleotideMutator.java:124</small>
+[1]  <small> [NucleotideMutator.java:124](https://github.com/santa-dev/santa-sim/blob/csw-indels/src/santa/simulator/mutators/NucleotideMutator.java#L125)</small>
 
 ## Fitness Constraints
 #### Defining Features and Factors
