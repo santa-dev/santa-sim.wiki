@@ -3,7 +3,7 @@ Indel code is checked in to the `csw-indel` branch of `git@github.com:santa-dev/
 
 There is a sample configuration file in `examples/indel_test.xml`
 
-Configuration and specification of the indel model is Inspired by [Inelible](http://mbe.oxfordjournals.org/content/26/8/1879.abstract).
+Configuration and specification of the indel model is Inspired by [Indelible](http://mbe.oxfordjournals.org/content/26/8/1879.abstract).
 
 --
 <small>Fletcher, W. and Yang, Z. 2009. INDELible: a flexible simulator of biological sequence evolution. Mol. Biol. and Evol. 2009 26(8):1879-1888</small>
