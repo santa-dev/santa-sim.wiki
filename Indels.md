@@ -71,7 +71,7 @@ Avoiding production of those transcripts in the first place simplifies fitness c
 ## Fitness Constraints
 #### Defining Features and Factors
 
-In the nomenclature of SANTA config files, `<feature>` elements are define regions of a genome roughly corresponding to a gene.
+In the nomenclature of SANTA config files, `<feature>` elements define regions of a genome roughly corresponding to a gene.
 Features, along with factors, anchor fitness functions to specific regions of the genome.
 When the only mutations are substitutions, features never move and once defined on founder genomes, are also valid on all descendants.
 
@@ -288,10 +288,12 @@ recombination requires pairwise global alignment which may be
 computationally expensive, but is only necessary after the (presumably
 rare) decision to undergo recombination has been made.
 
+Homologous recombination is not currently implemented in SANTA.
+
 ## Unimplemented Features
 
  - Indels are only implemented for derivatives of the `SimpleGenome`
    class.  `CompactGenome` does not yet have indel support.
- - Distance calculations 
- - Calculation of consensus sequences through `BaseGenePool::getConsensusSequence90` is not yet supported.
+ - Distance calculations are not implemented among genomes of different lengths.
+ - Calculation of consensus sequences among genomes of different lengths is not yet supported.
 
