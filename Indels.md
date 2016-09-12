@@ -3,7 +3,7 @@ Indel code is checked in to the `csw-indel` branch of `git@github.com:santa-dev/
 
 There is a sample configuration file in `examples/indel_test.xml`
 
-Configuration and specification of the indel model is Inspired by [Inelible](http://mbe.oxfordjournals.org/content/26/8/1879.abstract).
+Configuration and specification of the indel model is Inspired by [INDELible](http://mbe.oxfordjournals.org/content/26/8/1879.abstract).
 
 --
 <small>Fletcher, W. and Yang, Z. 2009. INDELible: a flexible simulator of biological sequence evolution. Mol. Biol. and Evol. 2009 26(8):1879-1888</small>
@@ -27,6 +27,40 @@ efficiently.
 We have added a prototype indel mutation model to `SANTA-sim` in order
 to assess the impact on performance and to more closely mimic the
 evolutionary behavior of retroviruses like HIV-1.
+
+## Status of this experimental extension
+
+Extending SANTA to support indel mutations is disruptive to almost
+every assumption made by the program.  Support for Indels breaks the strong
+asssumption that genome descriptions and the features defined on them
+are invariant.
+
+In SANTA, each instance of class `Genome` is described by a
+`GenomeDescriptor` which specifies the length and features defined
+across the genome.  A GenomeDecsription s a relatively heavy-weighty
+object, holding not only features coordinates, but also a one-to-one
+mapping from genome-relative to feature-relative coordinates, for each
+feature. In the absence of Indel mutations, there is only
+one static `GenomeDescriptor` that serves to describe all genomes in a
+population. For example, a `GenomeDescription` might specifiy the
+genome ads having 2000 nucleotides with a single feature extending
+from 300nt to 400nt. This is a suitable model in a system in which the
+only mutations are substituions, but is insufficient to describe en
+evolutionary model that includes indels.
+
+Extending SANTA with indel mutations requires multiple
+instances of `GenomeDescription`, one for each length and
+combinations of features existing in a population.  Instances of `Genome` were
+extended with a reference to a shared instance of
+`GenomeDescription`.  Genomes with identical length and features,
+descended from a common ancestor, will share a `GenomeDescription`.
+
+There are several places in the SANTA code where an alignment of
+sequences in a population is assumed.  Maintaining a global alignment
+of all genomes is not currently implemented so these 
+
+
+
 
 ## Configuration
 
@@ -63,7 +97,7 @@ Currently only a [Negative-Binomial](https://en.wikipedia.org/wiki/Negative_bino
 The length distribution is parameterized through values in the `<indelmodel>` element.  In the example above, the Negative-Binomial distributions is supplied with two parameters,`q=0.4` and `r=1`.
 
 The length of indels is restricted to integer codon multiples to avoid throwing genomes out-of-frame.
-It is assumed that virtualy all out-of-frame indels would result in non-productive transcripts.
+It is assumed that virtually all out-of-frame indels would result in non-productive transcripts.
 Avoiding production of those transcripts in the first place simplifies fitness calculations and speeds up the simulation.
 
 [1]  <small> src/sanata/simulator/mutator/NucleotideMutator.java:124</small>
@@ -282,8 +316,8 @@ position.
 </figure>
 
 Unlike homology-naive recombination, the distribution of break points
-must be aware of the content in each aligned parent to be sure not to
-choose positions at which one of the parents has a gap.  Homologous
+must be aware of the content in each aligned parent to avoid choosing 
+positions at which one of the parents has a gap.  Homologous
 recombination requires pairwise global alignment which may be
 computationally expensive, but is only necessary after the (presumably
 rare) decision to undergo recombination has been made.
