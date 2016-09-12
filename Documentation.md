@@ -333,9 +333,9 @@ form a fitness function:
 | [`<purifyingFitness>`](#purifying-fitness-function-purifyingfitness)                                             | per-sites fitness is determined from list of ranked states, with some states considered lethal. |
 | [`<frequencyDependentFitness>`](#frequency-dependent-fitness-function-frequencydependentfitness)                 | fitness is a function of allele abundance                                                       |
 | [`<ageDependentFitness>`](#age-dependent-fitness-function-agedependentfitness)                                   | fitness is a function of allele age                                                             |
-| [`<exposureDependentFitness>`](#exposure-dependent-fitness-function-exposuredependentfitness)                    |                                                                                                 |
+| [`<exposureDependentFitness>`](#exposure-dependent-fitness-function-exposuredependentfitness)                    | fitness is a function of the integral of the abundance over time                                          |
 | [`<empiricalFitness>`](#empirical-fitness-function-empiricalfitness)                                             | per-site fitness determined by static values assigned to each state                             |
-| [`<populationSizeDependentFitness>`](#population-size-dependent-fitness-function-populationsizedependentfitness) |                                                                                                 |
+| [`<populationSizeDependentFitness>`](#population-size-dependent-fitness-function-populationsizedependentfitness) | fitness is a function of population size                                                 |
 
 ### Neutral fitness function: `<neutralFitness>` ###
 
