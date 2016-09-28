@@ -151,18 +151,12 @@ The overall format of a configuration file is like this:
 
 The genome description specifies the length and organization of the
 genome in different features. A feature corresponds to an open reading
-frame, and specifies either a nucleotide or transcribed amino acid
+frame, and specifies either a nucleotide or translated amino acid
 sequence.
 
-The organization of the genome in features allows to later define
-different modes of selection that act on different parts of the
-genome.
+The organization of the genome in features allows for later definition of modes of selection that act on different parts of the genome.
 
-In addition, a single sequence or sequence alignment may be specified
-in the genome definition, which may be used to seed the initial
-population (if configured so in the `<population>` definition), or to
-configure a purifying selection to reflect observed states (if
-configured so in a `<purifyingFitness>` definition).
+In addition, a single sequence or sequence alignment must be specified in the genome definition to seed the initial population (if configured so in the `<population>` definition), or to configure a purifying selection to reflect observed states (if configured so in a `<purifyingFitness>` definition).
 
 An example of a genome definition:
 
