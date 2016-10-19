@@ -494,7 +494,7 @@ same nucleotide or amino acid sequence at the selected sites.
 The frequency dependent fitness function assigns a fitness to an
 individual based on the frequency of the allele in the population, and
 assigns a lower fitness to alleles that occur more frequently, using
-the formula: f = 1 - _p_ _<sup>shape</sup>_, where _p_ is the frequency
+the formula: _fitness_ = 1 - _p_ _<sup>shape</sup>_, where _p_ is the frequency
 (between 0 and 1) of the allele in the population, and _shape_ a
 parameter that controls how severe more frequent alleles are punished
 in terms of fitness.
@@ -511,7 +511,8 @@ An example of a frequency dependent fitness function:
 The fitness function is controlled by a single parameter:
 
   * `<shape>`
-: a positive number indicating how severe more frequent alleles are punished: e.g. 0.5 for square root function, 1 for linear, 2 for quadratic, ...
+: a positive number affecting the shape of the fitness curve; higher
+shape values result in curves that penalize frequent alleles more severely: e.g. 0.5 for square root function, 1 for linear, 2 for quadratic, ...
 
 ![](figures/frequency_dependent_fitness.png)
 
