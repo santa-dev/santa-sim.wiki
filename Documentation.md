@@ -1,26 +1,46 @@
-# Installation #
+# Build instructions
 
-You will need the software Subversion (svn) to get the source code. Subversion is available at the following link:
+Quick version:
+* [Install Java 8](#install-java-8)
+* [Install Ant](#install-ant)
+* [Download the SANTA source](#clone-the-source-repository-from-github)
+* [Build the SANTA source](#building-santa)
+* [Start running simulations!](#invocation)
 
-http://subversion.apache.org/packages
+## Install Java 8
 
-Afterwards you can get the source code:
+You must have Java 8 installed in order to build or run
+SANTA. On Linux, you can install the latest [JRE 8 from Oracle](https://www.java.com/en/download/help/linux_x64_install.xml) or the
+latest [OpenJDK](http://openjdk.java.net/install/).  Under MacOS you can install the official [JRE 8 from Oracle](https://www.java.com/en/download/help/mac_install.xml), but I would reccomend installing Java via
+[Homebrew](http://brew.sh/).  We have not tested SANTA on Windows recently, but it
+should work.  Start by installing the latest [JRE 8 for Windows from Oracle](https://www.java.com/en/download/help/windows_manual_download.xml).
+
+## Install Ant
+
+You will also need to install Apache Ant 1.8 or later to build SANTA.
+If you do not have ant on your machine you should follow the
+instructions at:
+
+http://ant.apache.org/manual/install.html
+
+## Clone the source repository from Github.
+
+On the command line, enter:
+```
+git clone --depth 1 https://github.com/santa-dev/santa-sim.git
+```
+
+## Building SANTA
+
+When building for the first time, you'll need to have an internet connection, because additional files need to be downloaded.
+
+Change to the directory where you cloned SANTA, and type:
 
 ```
-svn checkout http://santa-sim.googlecode.com/svn/trunk/ santa-sim
+ant dist
 ```
 
-You will need ant to build the project. If you do not have ant on your machine you can get it at:
-
-http://ant.apache.org/bindownload.cgi
-
-In order to build the project change the directory to location of the file build.xml and run the command:
-
-```
-ant
-```
-
-A directory called dist will be created which contains the file santa.jar
+A directory called dist will be created which contains the file `santa.jar`
 
 # Invocation #
 
@@ -334,7 +354,7 @@ form a fitness function:
 ### Neutral fitness function: `<neutralFitness>` ###
 
 This element is included for completeness, although it is not strictly
-necessary to explitly identify sites subject to neutral fitness. The
+necessary to explicitly identify sites subject to neutral fitness. The
 Neutral fitness is the default factor applied to any part of a feature
 that is otherwise not captured by another fitness factor.  Under
 Neutral fitness, all individuals have the same fitness, regardless of
