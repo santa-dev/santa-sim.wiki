@@ -44,9 +44,12 @@ A directory called dist will be created which contains the file `santa.jar`
 
 # Invocation #
 
+The `samples/` directory holds various santa configuration files that
+can be used to test your build. A minimal configuration is in the file `examples/small.xml`
+
 ## Windows platforms ##
 
-The simplest way to run a simulation configured in config.xml is to
+The simplest way to run a simulation configured in `config.xml` is to
 invoke the following command from the DOS prompt, from within the
 directory where your config.xml file is located:
 
@@ -54,7 +57,7 @@ directory where your config.xml file is located:
 java -jar c:\path\to\santa.jar config.xml
 ```
 
-Replace `c:\path\to\santa.jar` with the path where you extracted the santa.jar file.
+Replace `c:\path\to\santa.jar` with the path where you built the santa.jar file.
 
 In some cases it may be necessary to configure the JVM to use more memory:
 
