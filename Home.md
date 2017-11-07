@@ -1,5 +1,5 @@
 # SANTA Overview #
-# Population, individuals and genomes #
+## Population, individuals and genomes ##
 The population in SANTA consists of individual organisms each of which
 contains a genome. The genome is a linear sequence of nucleotides but
 this can be specified as coding for amino acids and it can be
@@ -9,11 +9,11 @@ of interest such as the number of offspring. At present the program
 simulates only haploid populations and is ideal for simulating simple
 microorganisms such as viruses and bacteria and eukaryote organelles
 such as mitochondria.
-# Evolutionary process #
+## Evolutionary process ##
 The evolutionary process in SANTA is divided into a sequence of
 discrete components. Different processes can be selected for each of
 these components so that complex evolutionary interactions can be
-modelled. The simulation begins with an initial population of
+modeled. The simulation begins with an initial population of
 individuals with a specified or random genome sequence. Evolution then
 proceeds as follows:
 ## Fitness calculation ##
