@@ -1,4 +1,4 @@
-SANTA Overview
+#SANTA Overview
 # Population, individuals and genomes #
 The population in SANTA consists of individual organisms each of which
 contains a genome. The genome is a linear sequence of nucleotides but
