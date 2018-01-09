@@ -95,7 +95,7 @@ java -jar .../santa.jar -generations=10000 -selection=0.1 config.xml
 
 All properties of a simulation, including definition of the initial
 population, fitness functions, replication and mutation operators, and
-sampling information, is defined a single XML file.
+sampling information, is defined a single XML file. Examples of such simulation configuration files could be found in the 'examples' folder of the project.
 
 ## Overall format ##
 
