@@ -1,5 +1,7 @@
 # Build instructions
 
+In case you prefer to build the software from the source code rather than using the provided executable jar file (inside the 'dist' folder), follow these instructions please.
+
 Quick version:
 * [Install Java 8](#install-java-8)
 * [Install Ant](#install-ant)
