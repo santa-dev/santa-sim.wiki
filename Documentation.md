@@ -1,11 +1,11 @@
 # Build instructions
 
-In case you prefer to build the software from the source code rather than using the provided executable jar file (inside the 'dist' folder), follow these instructions please.
+In case you prefer to build the software from the source code rather than using the provided executable jar file (inside the 'dist' folder), follow these instructions please. 
 
 Quick version:
 * [Install Java 8](#install-java-8)
 * [Install Ant](#install-ant)
-* [Download the SANTA source](#clone-the-source-repository-from-github)
+* [Download SANTA](#clone-the-source-repository-from-github)
 * [Build the SANTA source](#building-santa)
 * [Start running simulations!](#invocation)
 
@@ -25,7 +25,7 @@ instructions at:
 
 http://ant.apache.org/manual/install.html
 
-## Clone the source repository from Github.
+## Clone SANTA repository from Github
 
 On the command line, enter:
 ```
