@@ -1,4 +1,5 @@
 # SANTA Overview #
+In this page the overview of the evolutionary process in SANTA is outlined. For the detailed description, user manual and application examples, please consult [the documentation page](https://github.com/santa-dev/santa-sim/wiki/Documentation).
 ## Population, individuals and genomes ##
 The population in SANTA consists of individual organisms each of which
 contains a genome. The genome is a linear sequence of nucleotides but
@@ -93,7 +94,7 @@ Samples of the population can be taken at specific times during the
 course of the simulation or at regular intervals. Sequences can be
 stored as FASTA or NEXUS format alignments.
 
-# Future developments #
+## Future developments ##
 SANTA is an open-source project hosted on a public source-code repository. It is written in an extremely modular way and we envisage a wide range of additional components being implemented as required by researchers.
   * Empirical replicators and mutators. We aim to provide combinations
     of replicators and mutators based on empirically-estimated
