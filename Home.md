@@ -1,5 +1,6 @@
 # SANTA Overview #
-In this page the overview of the evolutionary process in SANTA is outlined. For the detailed description, user manual and application examples, please consult [the documentation page](https://github.com/santa-dev/santa-sim/wiki/Documentation).
+In this page the overview of the evolutionary process in SANTA is outlined.
+
 ## Population, individuals and genomes ##
 The population in SANTA consists of individual organisms each of which
 contains a genome. The genome is a linear sequence of nucleotides but
