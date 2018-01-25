@@ -73,7 +73,7 @@ genealogy of the entire population and then provide the tree of the
 individuals sampled. This option has significant implications in terms
 of efficiency and memory requirements.  
 
-# Implementation details # 
+## Implementation details ## 
 We have implemented a forwards-time discrete-generation gene sequence
 simulator designed to scale to large population sizes and
 microorganism-scale genome lengths. The simulator, SANTA, is written
