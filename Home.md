@@ -71,8 +71,10 @@ sequences recorded as a nucleotide or amino acid alignment for use in
 other software. Finally, it is possible for SANTA to keep track of the
 genealogy of the entire population and then provide the tree of the
 individuals sampled. This option has significant implications in terms
-of efficiency and memory requirements.  # Implementation details # We
-have implemented a forwards-time discrete-generation gene sequence
+of efficiency and memory requirements.  
+
+# Implementation details # 
+We have implemented a forwards-time discrete-generation gene sequence
 simulator designed to scale to large population sizes and
 microorganism-scale genome lengths. The simulator, SANTA, is written
 in Java and thus is cross-platform without recompilation. It is
